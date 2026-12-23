@@ -690,6 +690,14 @@ needing this conversation. Keep those files in sync if a chapter's guidance chan
   After CD deploys the merge, traffic must be promoted with
   `gcloud run services update-traffic rag-demo-api --to-latest` (the `--no-traffic` candidate
   deploy pins traffic), then remove the `candidate` tag/revision/image tag.
+- **2026-11-03**: Released. PR #11 approved (`sennettleung`), squash-merged `37afbbf`; CI +
+  CD green. CD deployed `rag-demo-api-00012-9ds` (by `github-deployer`, image 385 MB);
+  promoted with `update-traffic --to-latest` (traffic follows LATEST again, so future CD
+  deploys go live automatically) and removed the `candidate` tag. Deleted revisions
+  `00010`/`00011`, the `:candidate` image and the old 1.26 GB image — registry now holds only
+  `latest`. Live `/health` 200; `/query` still 500 (OpenAI 401) until the
+  `OPENAI_API_KEY` secret is rotated and CD redeploys. GCP billing: Nov month-to-date £0.01
+  (was ~£0.72/day in Oct).
 
 ## Resuming a session
 
